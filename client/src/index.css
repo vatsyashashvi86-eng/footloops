@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ---------- Footloop theme: clean, premium retail ---------- */
+@theme {
+  --color-ink: #111111;
+  --color-paper: #fafaf8;
+  --color-volt: #d7ff3a;
+  --color-flame: #e8481c;
+  --color-mist: #f1f0ec;
+  --color-line: #e6e4df;
+  --color-muted: #6b6b6b;
+  /* kept for compatibility with older class names */
+  --color-bubble: #f3e8ff;
+  --color-grape: #111111;
+  --color-sky: #eef4ff;
+  --color-sun: #fff6d6;
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --shadow-pop: 0 12px 32px -12px rgba(17, 17, 17, 0.22);
+  --shadow-sm2: none;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: var(--color-volt); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+}
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 9999px; padding: 0.65rem 1.35rem;
+  font-size: 0.875rem; line-height: 1.25rem; font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+  &:disabled { opacity: 0.45; }
+}
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-black/85; }
+@utility btn-volt { @apply btn bg-volt text-ink hover:brightness-95; }
+@utility btn-pink { @apply btn bg-volt text-ink hover:brightness-95; }
+@utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink; }
+
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-ink/40 focus:border-ink;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+@utility sticker {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider;
+}
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.slide-in { animation: slide-in 0.25s cubic-bezier(.2,.8,.2,1); }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.fade-in { animation: fade-in 0.25s ease-out; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.skeleton { background: linear-gradient(90deg, #f1f0ec 25%, #f8f7f4 50%, #f1f0ec 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .marquee, .skeleton, .slide-in, .fade-in { animation: none; } }

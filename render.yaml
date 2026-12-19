@@ -1,0 +1,12 @@
+# One-click deploy on Render: New + > Blueprint > choose this repo > Apply
+services:
+  - type: web
+    name: footloop
+    runtime: node
+    plan: free
+    buildCommand: echo "Nothing to build - the website is already built in /public"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true

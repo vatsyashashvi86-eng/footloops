@@ -1,0 +1,22 @@
+{
+  "name": "footloop",
+  "version": "2.0.0",
+  "description": "Footloop - online store for sneakers and sports shoes. One Node.js app, no database setup.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node server/seed.js",
+    "test": "node tests/api-test.js",
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}
