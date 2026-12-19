@@ -622,4 +622,19 @@ route('GET', '/api/admin/db', protect, adminOnly, () => {
   return { tables };
 });
 
+/* ------------------------------------------------------------------ */
+/* Pera: shopping assistant chat (login optional)                       */
+/* ------------------------------------------------------------------ */
+
+route('POST', '/api/assistant', async (ctx) => {
+  // Logged-in shoppers can ask about their own orders; everyone else can still chat
+  const header = ctx.req.headers.authorization || '';
+  const payload = header.startsWith('Bearer ') ? verifyToken(header.slice(7)) : null;
+  const user = payload ? db.byId('users', payload.id) : null;
+  const message = String(ctx.body.message || '').trim();
+  if (!message) throw new HttpError(400, 'Please type a message.');
+  const history = Array.isArray(ctx.body.history) ? ctx.body.history.slice(-10) : [];
+  return require('./assistant').answer(message, history, user);
+});
+
 module.exports = { handle, HttpError, refreshProductStats };

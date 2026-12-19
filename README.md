@@ -74,6 +74,7 @@ footloop/
 │   ├── db.js            ← tiny JSON database (tables saved to data/db.json)
 │   ├── auth.js          ← password hashing + login tokens
 │   ├── ai.js            ← AI size helper, AI description, AI review summary
+│   ├── assistant.js     ← Pera, the shopping assistant chat
 │   ├── seed.js          ← demo data loader
 │   └── shoes.js         ← the 24 demo shoes
 ├── client/src/          ← React source code (pages, components, router)
@@ -109,6 +110,7 @@ footloop/
 - 🎟️ **Coupons:** `FIRST10` (10% off above ₹1,999), `FLAT500`, `SPORTY15`, and `DIWALI25` (expired) with clear error messages. Admins can create and disable coupons.
 - 📊 Admin dashboard (revenue, orders, low-stock alerts), order status updates (cancelling puts stock back), and a **live Database viewer** for showing the exact row that changed.
 - 🎨 **Clean retail design:** premium, minimal, mobile-first UI with line icons, hover size previews and image-led categories.
+- 💬 **Pera, the AI shopping assistant:** a chat button on every page. It recommends shoes by budget, sport, brand or size (with clickable shoe cards), answers questions about coupons, shipping, returns and payment, gives size advice, and shows a logged-in shopper their latest order status. It uses Claude when `ANTHROPIC_API_KEY` is set, otherwise built-in rules. It only reads data and never changes carts or orders.
 - 🛍️ **Slide-in cart drawer** with a free-shipping progress bar, **♡ saved/wishlist** page, skeleton loading, and a **sticky "add to bag" bar** on phones.
 - Declining test card, discount badges, "selling fast" stickers, related shoes, and "shop by vibe" / "what's your size?" shortcuts.
 

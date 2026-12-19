@@ -3,6 +3,7 @@ import { useLocation, matchPath, Params } from './lib/router';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
+import Pera from './components/Pera';
 import Saved from './pages/Saved';
 import { RequireAuth, RequireAdmin } from './components/Guards';
 import Home from './pages/Home';
@@ -70,6 +71,7 @@ export default function App() {
       </main>
       <Footer />
       <CartDrawer />
+      {!pathname.startsWith('/admin') && <Pera />}
     </div>
   );
 }
