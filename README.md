@@ -1,6 +1,7 @@
 # 👟 Footloop: Online store for sneakers and sports shoes
 
-**Live URL:** `https://footloop-xxxx.onrender.com` _(paste yours here after deploying)_
+**Live URL:** https://footloops.onrender.com  
+**GitHub:** https://github.com/vatsyashashvi86-eng/footloops
 
 Footloop is a complete shoe store in **one Node.js app**. It has no database to set up, no API keys and no build step, so it runs with a single command.
 
